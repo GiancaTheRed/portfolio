@@ -1,6 +1,7 @@
 // =====================================================================
 // HOME: the single page, made of the sections in order.
-// To move or remove a section, change the order here.
+// Work first, then what I love. To move or remove a section, change the order here
+// (and in the menu, in Header.tsx).
 // =====================================================================
 import { PersonSchema } from '../components/PersonSchema';
 import { Seo } from '../components/Seo';
@@ -26,9 +27,9 @@ export function Home() {
       <About />
       <Developer />
       <Games />
+      <Experience />
       <Media />
       <Travel />
-      <Experience />
       <Contact />
     </>
   );

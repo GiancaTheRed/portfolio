@@ -1,8 +1,9 @@
 // =====================================================================
-// CONTACT: final invitation with email and LinkedIn.
+// CONTACT: final invitation with email and social profiles.
 // =====================================================================
 import { Button } from '../components/Button';
 import { Section } from '../components/Section';
+import { SocialLinks } from '../components/SocialLinks';
 import { profile } from '../data/profile';
 import { email, emailHref } from '../email';
 import styles from './Contact.module.css';
@@ -17,8 +18,9 @@ export function Contact() {
         <Button href={emailHref} variant="primary">
           {email ?? 'Email'}
         </Button>
-        <Button href={profile.linkedin}>LinkedIn</Button>
       </div>
+      <h3 className={styles.subtitle}>Find me online</h3>
+      <SocialLinks />
     </Section>
   );
 }

@@ -1,0 +1,38 @@
+.list,
+.compact {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+.list {
+  gap: 10px;
+}
+.list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+.list a:hover {
+  border-color: var(--accent);
+}
+/* Logos only, each with room for a finger */
+.compact a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.compact a:hover {
+  color: var(--accent-text);
+}

@@ -13,9 +13,9 @@ import styles from './Header.module.css';
 const navItems = [
   { label: 'Developer', to: '/#developer' },
   { label: 'Games & XR', to: '/#games' },
+  { label: 'Experience', to: '/#experience' },
   { label: 'Video', to: '/#media' },
   { label: 'Travel', to: '/#travel' },
-  { label: 'Experience', to: '/#experience' },
   { label: 'Contact', to: '/#contact' },
 ];
 

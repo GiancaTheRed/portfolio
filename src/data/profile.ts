@@ -62,18 +62,29 @@ export const otherWork: WorkItem[] = [
   { text: 'Solo AI-assisted development of a VR app for Meta Quest 3' },
 ];
 
-// Work experience.
-// previousRole: earlier title in the same company, shown below the current one.
-export const experience: { role: string; previousRole?: string; company: string; team?: string; place: string }[] = [
+// Work experience, most recent first. Several roles in the same company show how the career evolved there.
+export type Role = { title: string; start: string; end: string };
+export const experience: { company: string; team?: string; place: string; roles: Role[] }[] = [
   {
-    role: 'AR & VR Innovation Senior Specialist',
-    previousRole: 'Software Developer',
     company: 'Sisal / Flutter SEA',
     team: 'Innovation Lab',
     place: 'Turin / Milan, Italy',
+    roles: [
+      { title: 'AR & VR Innovation Senior Specialist', start: 'Jul 2025', end: 'present' },
+      { title: 'AR & VR Innovation Specialist', start: 'Oct 2024', end: 'Jul 2025' },
+      { title: 'Software Developer', start: 'Feb 2022', end: 'Oct 2024' },
+    ],
   },
-  { role: 'Junior Software Developer', company: 'MCA Engineering', place: 'Turin, Italy' },
-  { role: 'Junior Developer & Media Creator', company: 'Engineered Arts Ltd.', place: 'Falmouth, UK' },
+  {
+    company: 'MCA Engineering',
+    place: 'Turin, Italy',
+    roles: [{ title: 'Junior Software Developer', start: 'May 2020', end: 'Feb 2022' }],
+  },
+  {
+    company: 'Engineered Arts Ltd.',
+    place: 'Falmouth, UK',
+    roles: [{ title: 'Junior Developer & Media Creator', start: 'Aug 2019', end: 'Feb 2020' }],
+  },
 ];
 
 export const education: { degree: string; school: string }[] = [
@@ -85,4 +96,11 @@ export const education: { degree: string; school: string }[] = [
     degree: 'BSc in Cinema and Media Engineering (Information Engineering degree class, L-8)',
     school: 'Politecnico di Torino',
   },
+];
+
+// Public profiles, shown with their logo in the Contact section and in the footer
+export type SocialName = 'LinkedIn' | 'GitHub' | 'Instagram' | 'Letterboxd';
+export const socials: { name: SocialName; href: string }[] = [
+  { name: 'LinkedIn', href: profile.linkedin },
+  { name: 'GitHub', href: profile.github },
 ];
