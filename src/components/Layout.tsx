@@ -59,7 +59,9 @@ export function Layout() {
       </main>
       <Footer />
       <SmoothForAnchors />
-      <ScrollRestoration />
+      {/* The first page opened in a tab always has the key "default": without the path, a page opened
+          from its address would start at the scroll position of the page visited before it */}
+      <ScrollRestoration getKey={({ key, pathname }) => (key === 'default' ? pathname : key)} />
     </>
   );
 }
