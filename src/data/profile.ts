@@ -98,7 +98,7 @@ export const education: { degree: string; school: string }[] = [
   },
 ];
 
-// Public profiles, shown with their logo in the Contact section and in the footer
+// Public profiles, shown as logos in the Contact section and in the footer
 export type SocialName = 'LinkedIn' | 'GitHub' | 'Instagram' | 'Letterboxd';
 export const socials: { name: SocialName; href: string }[] = [
   { name: 'LinkedIn', href: profile.linkedin },

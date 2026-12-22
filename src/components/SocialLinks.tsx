@@ -1,6 +1,7 @@
 // =====================================================================
-// SOCIAL LINKS: logo and name of each public profile (data in profile.ts).
-// "compact" shows the logos only, for the footer: the name stays for screen readers.
+// SOCIAL LINKS: the logo of each public profile (data in profile.ts).
+// The name appears as a tooltip and is read by screen readers.
+// "compact" removes the round border, for the footer.
 // Logos: Simple Icons (CC0), in the color of the text so they follow the theme.
 // =====================================================================
 import { socials, type SocialName } from '../data/profile';
@@ -22,12 +23,11 @@ export function SocialLinks({ compact = false }: { compact?: boolean }) {
     <ul className={compact ? styles.compact : styles.list} aria-label="Social profiles">
       {socials.map(({ name, href }) => (
         <li key={name}>
-          <a href={href} target="_blank" rel="me noopener noreferrer" title={compact ? name : undefined}>
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+          <a href={href} target="_blank" rel="me noopener noreferrer" title={name}>
+            <svg viewBox="0 0 24 24" width={compact ? 20 : 22} height={compact ? 20 : 22} aria-hidden="true" fill="currentColor">
               <path d={LOGOS[name]} />
             </svg>
-            <span className={compact ? 'sr-only' : undefined}>{name}</span>
-            <span className="sr-only"> (opens in a new tab)</span>
+            <span className="sr-only">{name} (opens in a new tab)</span>
           </a>
         </li>
       ))}
