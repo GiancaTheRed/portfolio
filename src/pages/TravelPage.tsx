@@ -11,6 +11,9 @@ import { getTravel, travels } from '../data/travels';
 import { NotFound } from './NotFound';
 import styles from './TravelPage.module.css';
 
+// Longest line (in characters) that fits on a phone in the handwritten font: see .verse in the CSS
+const SHORT_LINE = 32;
+
 export function TravelPage() {
   const { slug } = useParams();
   const travel = getTravel(slug);
@@ -18,7 +21,7 @@ export function TravelPage() {
 
   // Long lines do not fit on a phone and flow as paragraphs (.flow).
   // Short ones, like a haiku, keep their line breaks everywhere.
-  const longLines = travel.story.some((p) => p.split('\n').some((line) => line.length > 28));
+  const longLines = travel.story.some((p) => p.split('\n').some((line) => line.length > SHORT_LINE));
 
   const index = travels.indexOf(travel);
   const next = travels[(index + 1) % travels.length];

@@ -67,8 +67,11 @@
 @media (max-width: 560px) {
   .verse {
     padding-left: 36px;
+    /* Short lines never wrap: on the narrowest phones the text gets slightly smaller */
+    font-size: min(27px, 7.4vw);
   }
   .flow {
+    font-size: 27px;
     white-space: normal;
   }
   .note {
