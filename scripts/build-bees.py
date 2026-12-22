@@ -38,6 +38,9 @@ for folder in sorted(glob.glob(os.path.join(src, '*/')), key=lambda f: release_k
             elif kind == 'd' and tid in titles and r[2].strip():
                 state = r[2].strip().rstrip(' 0123456789/').strip()
                 vals = [num(v) for v in r[3:10]]
+                # Two rows (Wyoming, second half of 2023) print "(Z)", less than 0.5%, next to counts
+                # that give 4% and 9%: the percentage is left out, the counts stay
+                if vals[3] == 0.5 and vals[1] and (vals[2] or 0) / vals[1] >= 0.01: vals[3] = None
                 rows.setdefault(titles[tid], {})[state] = {
                     'colonies': vals[0], 'max': vals[1], 'lost': vals[2], 'lostPct': vals[3],
                     'added': vals[4], 'renovated': vals[5],
@@ -59,8 +62,11 @@ print('US lostPct:', [(p['year'], p['quarter'], u and u['lostPct']) for p, u in 
 
 # ---------------------------------------------------------------------
 # COMPACT VERSION for the site: state codes and only the numbers in use.
-# For each quarter: us = [colonies, lost, % lost, added]
-#                     s  = { code: [colonies, lost, % lost, added] }
+# For each quarter: us = [colonies, lost, % lost, added, max]
+#                     s  = { code: [colonies, lost, % lost, added, max] }
+# max = colonies on the first day plus those moved into the state during the quarter: the USDA
+#       computes the state percentages on it. Not published for the US (null), where the first day is used.
+# % lost = 0.5 stands for "(Z)", less than 0.5%
 # peak = highest number of colonies of each state since 2015 (reference for the "honey level")
 # ---------------------------------------------------------------------
 ABBR = {'Alabama':'AL','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorado':'CO','Connecticut':'CT',
@@ -73,7 +79,8 @@ ABBR = {'Alabama':'AL','Arizona':'AZ','Arkansas':'AR','California':'CA','Colorad
 
 def pack(r):
     if r is None or r['colonies'] is None: return None
-    return [int(r['colonies']), int(r['lost'] or 0), r['lostPct'], int(r['added'] or 0)]
+    return [int(r['colonies']), int(r['lost'] or 0), r['lostPct'], int(r['added'] or 0),
+            None if r['max'] is None else int(r['max'])]
 
 compact, peak = [], {}
 for p in periods:

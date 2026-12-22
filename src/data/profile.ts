@@ -98,6 +98,20 @@ export const education: { degree: string; school: string }[] = [
   },
 ];
 
+// Scientific publications
+export type Publication = { title: string; authors: string[]; venue: string; summary: string; contribution: string; href: string };
+export const publications: Publication[] = [
+  {
+    title: 'An Augmented Reality System to Support Fault Visualization in Industrial Robotic Tasks',
+    authors: ['G. Avalle', 'F. De Pace', 'C. Fornaro', 'F. Manuri', 'A. Sanna'],
+    venue: 'IEEE Access, vol. 7, 2019',
+    summary: 'An adaptive AR system that shows faults of industrial robots on a Microsoft HoloLens, tested with 34 participants.',
+    contribution:
+      '3D modelling and development of the HoloLens app in Unity, in collaboration with a researcher who developed the computer vision part.',
+    href: 'https://ieeexplore.ieee.org/abstract/document/8832130',
+  },
+];
+
 // Public profiles, shown as logos in the Contact section and in the footer
 export type SocialName = 'LinkedIn' | 'GitHub' | 'Instagram' | 'Letterboxd';
 export const socials: { name: SocialName; href: string }[] = [

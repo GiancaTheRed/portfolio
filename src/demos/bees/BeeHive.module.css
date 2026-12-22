@@ -267,3 +267,6 @@
     transition: none;
   }
 }
+.tableScroll {
+  overflow-x: auto;
+}

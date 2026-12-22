@@ -13,6 +13,7 @@ import { Experience } from '../sections/Experience';
 import { Games } from '../sections/Games';
 import { Hero } from '../sections/Hero';
 import { Media } from '../sections/Media';
+import { Research } from '../sections/Research';
 import { Travel } from '../sections/Travel';
 
 export function Home() {
@@ -27,6 +28,7 @@ export function Home() {
       <About />
       <Developer />
       <Games />
+      <Research />
       <Experience />
       <Media />
       <Travel />

@@ -36,6 +36,15 @@ describe('bee data', () => {
     expect(keys).toEqual([...new Set(keys)].sort((a, b) => a - b));
   });
 
+  it('has state percentages that match the counts', () => {
+    const wrong = periods.flatMap((p) =>
+      Object.entries(p.s)
+        .filter(([, [, lost, lostPct, , max]]) => lostPct !== null && max && Math.abs((100 * lost) / max - lostPct) > 1.01)
+        .map(([code]) => `${code} ${p.y} Q${p.q}`),
+    );
+    expect(wrong).toEqual([]);
+  });
+
   it('never exceeds the peak of a state', () => {
     for (const p of periods) for (const [code, [colonies]] of Object.entries(p.s)) expect(colonies).toBeLessThanOrEqual(peak[code]);
   });
