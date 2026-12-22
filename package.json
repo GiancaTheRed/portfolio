@@ -1,0 +1,52 @@
+{
+  "name": "giancarlo-avalle-portfolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "images": "node scripts/optimize-images.mjs",
+    "og": "sh scripts/og/render.sh",
+    "banner": "sh scripts/og/render-banner.sh",
+    "signature": "sh scripts/og/render-signature.sh",
+    "owl": "node scripts/optimize-owl.mjs"
+  },
+  "dependencies": {
+    "@fontsource/reenie-beanie": "^5.3.1",
+    "@fontsource/zen-dots": "^5.3.1",
+    "d3-ease": "^3.0.2",
+    "d3-format": "^3.1.3",
+    "d3-interpolate": "^3.0.2",
+    "d3-scale": "^4.0.3",
+    "d3-selection": "^3.0.1",
+    "d3-transition": "^3.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@types/d3-ease": "^3.0.2",
+    "@types/d3-format": "^3.0.4",
+    "@types/d3-interpolate": "^3.0.4",
+    "@types/d3-scale": "^4.0.9",
+    "@types/d3-selection": "^3.0.14",
+    "@types/d3-transition": "^3.0.9",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  }
+}

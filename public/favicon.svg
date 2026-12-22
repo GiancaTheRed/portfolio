@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 140 864 792">
+  <style>
+    :root { --owl-body: #0b0f18; --owl-eyes: #e85d04; }
+    @media (prefers-color-scheme: dark) { :root { --owl-body: #3a4554; } }
+  </style>
+  <!-- Gufo ridisegnato a mano: tracciati generati da scripts/build-owl.py (niente mask/clipPath) -->
+  <path d="M95 200 L310 318 C370 272 440 258 512 258 C584 258 654 272 714 318 L929 200 L850 355 Q664 452 512 582 Q360 452 174 355 Z" fill="var(--owl-body, #0b0f18)" stroke="var(--owl-body, #0b0f18)" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M190 428 Q364 528 512 668 Q660 528 834 428 C870 470 880 540 878 600 C876 680 830 720 760 760 L556 862 Q540 874 532 872 Q524 858 522 828 L579 703 Q584 692 572 692 H452 Q440 692 445 703 L502 828 Q500 858 492 872 Q484 874 468 862 L264 760 C194 720 148 680 146 600 C144 540 154 470 190 428 Z" fill="var(--owl-body, #0b0f18)"/>
+  <path d="M260.7 471.0 A117 117 0 1 0 445.3 608.0 Q357.3 533.0 260.7 471.0Z M311.9 505.1 A59 59 0 1 0 397.8 569.0 Q355.7 535.6 311.9 505.1Z M763.3 471.0 A117 117 0 1 1 578.7 608.0 Q666.7 533.0 763.3 471.0Z M712.1 505.1 A59 59 0 1 1 626.2 569.0 Q668.3 535.6 712.1 505.1Z" fill="var(--owl-eyes, #e85d04)" fill-rule="evenodd"/>
+</svg>

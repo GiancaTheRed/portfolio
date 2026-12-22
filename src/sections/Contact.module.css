@@ -1,0 +1,11 @@
+.text {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 17px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}

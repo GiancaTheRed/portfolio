@@ -1,0 +1,93 @@
+/* Container: centers the film on the page.
+   --page-bg stores the page background (current theme) for the perforations,
+   because inside the film the theme is always dark. */
+.wrap {
+  --page-bg: var(--bg);
+  display: flex;
+  justify-content: center;
+  padding-inline: 16px;
+}
+
+/* The strip of film: dark background, perforations on the left and right */
+.strip {
+  --hole: 10px;
+  --edge: 44px;
+  position: relative;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  width: min(100%, 680px + 2 * var(--edge));
+  box-sizing: border-box;
+  padding: 48px var(--edge) 56px;
+  /* Warm dark brown, like the base of real film: it also stands out from the night background */
+  background: #2a2219;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+/* Perforations: repeated small rectangles in the color of the page background */
+.strip::before,
+.strip::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--hole);
+  background: repeating-linear-gradient(180deg, transparent 0 10px, var(--page-bg, #0b0f14) 10px 24px, transparent 24px 34px);
+  border-radius: 2px;
+}
+.strip::before {
+  left: 14px;
+}
+.strip::after {
+  right: 14px;
+}
+
+/* Single frame: as wide as the film, but never taller than the screen
+   (maximum height = screen minus header and margins).
+   Number and caption stay aligned with the edge of the photo. */
+.frame {
+  --max-h: calc(100svh - var(--header-height) - 120px);
+  position: relative;
+  width: min(100%, var(--max-h));
+  margin: 0 auto;
+}
+.frame img {
+  border-radius: 3px;
+  /* Dark background below the frame: visible until the photo has loaded */
+  background-color: #0e0c0a;
+}
+/* Orange numbers printed on the edge, above the frame */
+.number {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  font: 700 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  /* Inside the film the theme is always dark: --accent-text is #f2732a (contrast 5.4:1) */
+  color: var(--accent-text);
+}
+.arrow {
+  margin: 0 6px;
+}
+/* Caption printed on the edge like the numbers, below the frame */
+.caption {
+  margin-top: 10px;
+  font: 700 11px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* Phones: thinner film edges */
+@media (max-width: 560px) {
+  .strip {
+    --edge: 28px;
+    gap: 52px;
+  }
+  .strip::before {
+    left: 9px;
+  }
+  .strip::after {
+    right: 9px;
+  }
+}

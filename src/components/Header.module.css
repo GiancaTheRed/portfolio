@@ -1,0 +1,76 @@
+/* Sticky header with a blurred translucent background */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: var(--header-height);
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* Owl: fixed width, height from the proportions of the drawing */
+.owl {
+  width: 34px;
+  height: auto;
+  flex: none;
+}
+.dot {
+  color: var(--accent);
+}
+.nav {
+  margin-left: auto;
+}
+.nav ul {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+  padding: 0;
+}
+.nav a {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav a:hover {
+  color: var(--text);
+}
+
+/* Narrow screens: logo and theme on the first row, links on the second (scrollable) */
+@media (max-width: 760px) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding-top: 10px;
+  }
+  .logo {
+    flex: 1;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav ul {
+    gap: 18px;
+    padding-block: 10px;
+  }
+}

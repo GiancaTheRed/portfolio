@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giancarlo Avalle · Frontend Engineer</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!--
+      THEME SCRIPT: runs before the page is painted, so there is no flash
+      of the wrong theme. Order of priority:
+      1. the choice saved by the visitor with the toggle (localStorage);
+      2. the theme of the operating system (prefers-color-scheme);
+      3. dark as the default.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          document.documentElement.dataset.theme = saved || (light ? 'light' : 'dark');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

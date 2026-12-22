@@ -1,0 +1,87 @@
+/* =====================================================================
+   DESIGN TOKENS: all colors, spacing and sizes of the site in one place.
+   Components only use these variables, never hand-written colors:
+   changing theme (or adjusting the palette) only means editing this file.
+   ===================================================================== */
+
+/* ---------- Values shared by both themes ---------- */
+:root {
+  /* Site accent: burnt orange, the same by day and by night */
+  --accent: #e85d04;
+
+  /* Typography:
+     - titles: Zen Dots (OFL license), only for short and large titles;
+     - texts: system font (San Francisco, Segoe UI, Roboto depending on the device).
+     "Zen Dots Fallback" is a resized Arial that takes the same space as Zen Dots:
+     the page does not jump while the font is downloading. */
+  --font-display: 'Zen Dots', 'Zen Dots Fallback', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Recurring sizes */
+  --radius: 14px;
+  --radius-pill: 999px;
+  --max-width: 1120px;
+  --gutter: clamp(16px, 4vw, 24px);
+  --header-height: 64px;
+
+  /* Project colors.
+     They only appear as details (dot, border, chip), never as large areas. */
+  --project-escape-nexus: #3b7be0;
+  --project-immersive-museum: #1f9d4c;
+  --project-world-building: #7db82e;
+}
+
+/* ---------- NIGHT theme (default): night blue + burnt orange ---------- */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b0f14;
+  --surface: #141a21;
+  --surface-strong: #2a2f35;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #e8edf2;
+  --muted: #8e99a6;
+  /* Orange for texts (links, labels): lighter, to read well on the dark background */
+  --accent-text: #f2732a;
+  /* Color of text on an orange background */
+  --on-accent: #0b0f14;
+  /* Project chips are mixed with white on the dark background */
+  --chip-mix: #fff;
+  --chip-strength: 22%;
+  /* Logo: lighter body, to stand out from the night background */
+  --owl-body: #262e3a;
+  --owl-eyes: #e85d04;
+}
+
+/* ---------- DAY theme: paper + burnt orange ---------- */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f3ee;
+  --surface: #eae6de;
+  --surface-strong: #1a1a1a;
+  --border: #d9d3c8;
+  --text: #1a1a1a;
+  --muted: #5e5a53;
+  /* Darker orange for small texts: #e85d04 on paper does not reach 4.5:1 */
+  --accent-text: #b84a03;
+  --on-accent: #1a1a1a;
+  --chip-mix: #000;
+  --chip-strength: 14%;
+  /* Logo: original colors */
+  --owl-body: #0b0f18;
+  --owl-eyes: #e85d04;
+}
+
+/* ---------- Fallback font for titles ----------
+   Arial resized to take the same space as Zen Dots (measured in the browser:
+   Zen Dots is 135.75% as wide as Arial; heights recalculated accordingly).
+   Only visible in the first moments, until Zen Dots is downloaded: the page does not jump. */
+@font-face {
+  font-family: 'Zen Dots Fallback';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 135.75%;
+  ascent-override: 68.5%;
+  descent-override: 19.9%;
+  line-gap-override: 0%;
+}

@@ -1,0 +1,22 @@
+/* Grid of polaroids with different tilts (the polaroid reads the --tilt variable) */
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 320px));
+  gap: 40px 32px;
+  list-style: none;
+  padding: 8px 8px 0;
+}
+.polaroids li:nth-child(3n + 1) {
+  --tilt: -2.5deg;
+}
+.polaroids li:nth-child(3n + 2) {
+  --tilt: 1.5deg;
+}
+.polaroids li:nth-child(3n + 3) {
+  --tilt: -1deg;
+}
+@media (max-width: 760px) {
+  .polaroids {
+    padding-inline: 24px;
+  }
+}

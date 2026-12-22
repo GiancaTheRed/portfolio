@@ -1,0 +1,31 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+}
+.text {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  max-width: 58ch;
+  font-size: 17px;
+}
+.skills {
+  display: grid;
+  gap: 20px;
+}
+.skills dt {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.skills dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+@media (max-width: 860px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,28 @@
+/* Shape shared by all buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.button:hover {
+  transform: translateY(-1px);
+}
+/* Filled: orange with dark text (contrast checked in both themes) */
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+/* Border only: for secondary actions */
+.ghost {
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+.ghost:hover {
+  border-color: var(--accent);
+}

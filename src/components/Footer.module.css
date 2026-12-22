@@ -1,0 +1,24 @@
+.footer {
+  border-top: 1px solid var(--border);
+  padding-block: 28px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+.inner ul {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+  padding: 0;
+}
+.inner a {
+  color: var(--muted);
+}
+.inner a:hover {
+  color: var(--accent-text);
+}

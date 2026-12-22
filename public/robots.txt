@@ -1,0 +1,4 @@
+# All pages can be indexed.
+# The Sitemap line is added by scripts/prerender.mjs when the domain is set.
+User-agent: *
+Allow: /

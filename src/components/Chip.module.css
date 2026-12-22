@@ -1,0 +1,17 @@
+/* Neutral chip */
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+/* Chip with the project color: soft background and text mixed with white/black
+   (depending on the theme) to stay readable */
+.colored {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--chip-color) var(--chip-strength), transparent);
+  color: color-mix(in srgb, var(--chip-color) 65%, var(--chip-mix));
+}

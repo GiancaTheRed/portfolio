@@ -1,0 +1,29 @@
+.videos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.videos {
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .videos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Video with a caption below */
+.video {
+  margin: 0;
+}
+.video figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin-top: 10px;
+}
+.video figcaption span {
+  color: var(--muted);
+  font-size: 14px;
+}

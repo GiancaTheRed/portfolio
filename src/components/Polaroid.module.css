@@ -1,0 +1,50 @@
+/* White frame of the polaroid: thin on the sides, taller at the bottom for the name.
+   It stays white in the dark theme too, like a real photo. */
+.polaroid {
+  display: block;
+  container-type: inline-size;
+  padding: 12px 12px 0;
+  background: #fbfaf7;
+  color: #1a1a1a;
+  text-decoration: none;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 24px rgba(0, 0, 0, 0.18);
+  transform: rotate(var(--tilt, -2deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+/* On hover it straightens and lifts */
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) translateY(-6px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 18px 36px rgba(0, 0, 0, 0.25);
+}
+.photo {
+  overflow: hidden;
+  background: #111;
+}
+/* Handwritten name of the trip (Reenie Beanie has small letters: it needs a larger size) */
+.name {
+  display: block;
+  padding: 14px 4px 18px;
+  text-align: center;
+  font-family: 'Reenie Beanie', 'Segoe Print', 'Bradley Hand', cursive;
+  /* It adapts to the width of the polaroid (cqi), so the name stays on one line */
+  font-size: min(30px, 10.6cqi);
+  white-space: nowrap;
+  line-height: 1;
+}
+/* Dark theme: a black shadow is invisible on the night background, an orange glow replaces it */
+:root[data-theme='dark'] .polaroid {
+  box-shadow: 0 0 0 1px rgba(232, 93, 4, 0.18), 0 6px 26px rgba(232, 93, 4, 0.22);
+}
+:root[data-theme='dark'] .polaroid:hover,
+:root[data-theme='dark'] .polaroid:focus-visible {
+  box-shadow: 0 0 0 1px rgba(232, 93, 4, 0.35), 0 12px 40px rgba(232, 93, 4, 0.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid,
+  .polaroid:hover {
+    transition: none;
+  }
+}

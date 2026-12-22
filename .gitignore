@@ -1,0 +1,14 @@
+node_modules
+dist
+.DS_Store
+# Design previews: local only
+anteprime
+# Original images (they may contain GPS data): only the optimized ones in public/images are committed
+assets-src
+# Drop folder for new photos, before they are resized into assets-src
+foto-da-caricare
+# Local settings and build cache
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

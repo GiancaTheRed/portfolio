@@ -1,0 +1,40 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+}
+.subtitle {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+/* List with a vertical line, like a small timeline */
+.list {
+  list-style: none;
+  padding: 0;
+  border-left: 2px solid var(--border);
+}
+.list li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 20px 20px;
+}
+.list li::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.list span {
+  color: var(--muted);
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

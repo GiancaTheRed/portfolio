@@ -1,0 +1,95 @@
+/* --s is the width of a hexagon: everything else derives from it.
+   All rows start from the left (flex-start), so a row with a single hexagon
+   stays locked in the grid instead of being centered between two columns.
+   The whole hive (as wide as its content) is what gets centered, with auto margins. */
+.hive {
+  --s: clamp(96px, 11vw, 132px);
+  --gap: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+/* Row of hexagons: it overlaps the one above to interlock */
+.row {
+  display: flex;
+  gap: var(--gap);
+  list-style: none;
+  padding: 0;
+  margin-top: calc(var(--s) * -0.27 + var(--gap));
+}
+.row:first-child {
+  margin-top: 0;
+}
+/* Row shifted by half a hexagon. A margin is used (not transform) because this way
+   the shift counts in the width of the hive and the centering stays correct. */
+.offset {
+  margin-left: calc(var(--s) / 2 + var(--gap) / 2);
+}
+
+/* Hexagon: the shape comes from clip-path, the height is width × 1.1547 */
+.hex {
+  width: var(--s);
+  height: calc(var(--s) * 1.1547);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(12px, 1.1vw, 13px);
+  font-weight: 700;
+  line-height: 1.2;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.hex:hover {
+  transform: scale(1.05);
+}
+/* clip-path cuts the outline: keyboard focus is shown with an inner shadow */
+.hex:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+/* Hexagons that are not links: no zoom on hover */
+.static:hover {
+  transform: none;
+}
+
+/* Color variants */
+.default {
+  background: var(--surface);
+  color: var(--text);
+}
+.accent {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.strong {
+  background: var(--surface-strong);
+  color: var(--text);
+}
+[data-theme='light'] .strong {
+  color: var(--bg);
+}
+
+/* Dot with the project color */
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+
+/* Reduced motion: no zoom on hover */
+@media (prefers-reduced-motion: reduce) {
+  .hex,
+  .hex:hover {
+    transition: none;
+    transform: none;
+  }
+}

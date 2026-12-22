@@ -1,0 +1,45 @@
+/* Two columns on desktop, one on narrow screens */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-block: clamp(40px, 8vw, 96px);
+}
+.name {
+  /* Zen Dots is very wide: sizes are smaller than with a regular font */
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.08;
+}
+.last {
+  color: var(--accent-text);
+}
+.title {
+  margin-top: 16px;
+  font-size: clamp(18px, 2vw, 21px);
+  color: var(--text);
+}
+/* Line below the title: who I am, in a more personal tone */
+.tagline {
+  margin-top: 6px;
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: clamp(15px, 1.6vw, 17px);
+}
+.location {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}

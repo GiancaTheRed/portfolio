@@ -1,0 +1,20 @@
+.section {
+  padding-block: clamp(56px, 9vw, 96px);
+  border-top: 1px solid var(--border);
+}
+/* Small uppercase label above the title */
+.eyebrow {
+  font: 700 12px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.title {
+  font-size: clamp(23px, 3.4vw, 36px);
+  margin: 12px 0 20px;
+}
+.intro {
+  max-width: 62ch;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
