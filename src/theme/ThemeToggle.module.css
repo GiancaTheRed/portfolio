@@ -15,3 +15,10 @@
   border-color: var(--accent);
   color: var(--accent-text);
 }
+/* Fingers need a larger target */
+@media (max-width: 760px) {
+  .toggle {
+    width: 44px;
+    height: 44px;
+  }
+}

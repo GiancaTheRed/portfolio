@@ -11,6 +11,7 @@ import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { keepSectionInPlace } from './keepSectionInPlace';
 
 // Smooth scrolling only towards sections (#developer, ...): page changes stay instant.
 // The attribute turns on when there is an anchor and off when the anchor is removed,
@@ -33,6 +34,7 @@ export function Layout() {
   // (replace: adds no step to the history; preventScrollReset: does not go back to the top)
   useEffect(() => {
     if (!hash) return;
+    keepSectionInPlace(hash.slice(1));
     const clean = () => navigate(pathname, { replace: true, preventScrollReset: true });
     // 'scrollend' marks the end of scrolling; the timer covers browsers that do not support it
     // and the case where the section is already visible (no scrolling, no event)

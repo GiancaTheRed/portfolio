@@ -52,25 +52,62 @@
   color: var(--text);
 }
 
-/* Narrow screens: logo and theme on the first row, links on the second (scrollable) */
+/* Menu button: narrow screens only */
+.menuButton {
+  display: none;
+}
+
+/* Narrow screens: logo, theme and menu button; the links open in a panel below the header */
 @media (max-width: 760px) {
   .inner {
-    flex-wrap: wrap;
-    gap: 0 12px;
-    padding-top: 10px;
+    gap: 10px;
   }
   .logo {
-    flex: 1;
+    margin-right: auto;
+  }
+  .menuButton {
+    order: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -8px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: var(--text);
+    cursor: pointer;
   }
   .nav {
-    order: 3;
-    width: 100%;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    /* Phones held sideways: the menu scrolls instead of leaving the screen */
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
     margin: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    padding: 4px var(--gutter) 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 24px rgba(0, 0, 0, 0.18);
+  }
+  .nav.open {
+    display: block;
   }
   .nav ul {
-    gap: 18px;
-    padding-block: 10px;
+    display: block;
+  }
+  .nav li + li {
+    border-top: 1px solid var(--border);
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    color: var(--text);
+    font-size: 17px;
   }
 }
