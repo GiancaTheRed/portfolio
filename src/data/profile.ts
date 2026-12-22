@@ -103,4 +103,6 @@ export type SocialName = 'LinkedIn' | 'GitHub' | 'Instagram' | 'Letterboxd';
 export const socials: { name: SocialName; href: string }[] = [
   { name: 'LinkedIn', href: profile.linkedin },
   { name: 'GitHub', href: profile.github },
+  { name: 'Instagram', href: 'https://www.instagram.com/avallegiancarlo/' },
+  { name: 'Letterboxd', href: 'https://letterboxd.com/redgianca/' },
 ];
