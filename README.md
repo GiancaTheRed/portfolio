@@ -2,9 +2,11 @@
 
 ![Giancarlo Avalle, Frontend Engineer and Creative Technologist](public/og-image.png)
 
-The source code of my personal website: frontend work, VR games, world building, videos and travel photography.
+The source code of my personal website, [giancarloavalle.com](https://giancarloavalle.com): frontend work, VR games, world building, videos and travel photography.
 
 Built with React 19, TypeScript, Vite and CSS Modules. No UI library and no backend.
+
+Developed with AI assistance (Claude Code). Concept, design decisions, creative direction and photography are mine.
 
 ## What to look at
 
