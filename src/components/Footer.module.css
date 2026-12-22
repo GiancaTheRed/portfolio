@@ -14,11 +14,21 @@
 .links {
   display: flex;
   align-items: center;
-  gap: 10px;
 }
-.links > a {
+/* Same size as the social logos next to it (SocialLinks.module.css) */
+.email {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   color: var(--muted);
 }
-.links > a:hover {
+.email:hover {
   color: var(--accent-text);
+}
+/* Narrow screens: the icons move to a second row, aligned with the text above */
+@media (max-width: 760px) {
+  .links {
+    margin-left: -11px;
+  }
 }
