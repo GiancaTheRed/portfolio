@@ -106,8 +106,7 @@ export const publications: Publication[] = [
     authors: ['G. Avalle', 'F. De Pace', 'C. Fornaro', 'F. Manuri', 'A. Sanna'],
     venue: 'IEEE Access, vol. 7, 2019',
     summary: 'An adaptive AR system that shows faults of industrial robots on a Microsoft HoloLens, tested with 34 participants.',
-    contribution:
-      '3D modelling and development of the HoloLens app in Unity, in collaboration with a researcher who developed the computer vision part.',
+    contribution: '3D models, animations and collaboration on the Unity project for the HoloLens app.',
     href: 'https://ieeexplore.ieee.org/abstract/document/8832130',
   },
 ];
