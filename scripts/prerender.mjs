@@ -4,7 +4,7 @@
 // run JavaScript (previews on LinkedIn, WhatsApp, Slack and some search engines)
 // would see neither the texts nor the metadata of each page.
 // This script opens every page in headless Chrome, saves the rendered HTML
-// to dist/<path>/index.html and writes sitemap.xml and robots.txt.
+// to dist/<path>.html and writes sitemap.xml and robots.txt.
 // In the browser React still starts from scratch: the saved HTML is only for those readers.
 // Pages are discovered automatically: it starts from the home and follows the internal links.
 // =====================================================================
@@ -89,7 +89,9 @@ rmSync(profileDir, { recursive: true, force: true });
 
 // ---- Write the files -------------------------------------------------------
 for (const [path, html] of pages) {
-  const file = path === '/' ? join(DIST, 'index.html') : join(DIST, path, 'index.html');
+  // travel.html and not travel/index.html: Cloudflare Pages would redirect the latter to /travel/,
+  // which is not the address in the canonical link and in the sitemap
+  const file = join(DIST, path === '/' ? 'index.html' : `${path}.html`);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
