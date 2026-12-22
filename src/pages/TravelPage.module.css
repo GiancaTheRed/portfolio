@@ -26,6 +26,10 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+/* Month and year stay together */
+.date {
+  white-space: nowrap;
+}
 /* Story: narrow column, readable like a diary */
 .story {
   display: grid;

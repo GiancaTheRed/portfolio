@@ -23,6 +23,9 @@ export function TravelPage() {
   // Short ones, like a haiku, keep their line breaks everywhere.
   const longLines = travel.story.some((p) => p.split('\n').some((line) => line.length > SHORT_LINE));
 
+  // "Japan · January 2026": on narrow screens the title breaks after the dot, never inside the date
+  const [, place, date] = travel.name.match(/^(.*·) (.*)$/) ?? [null, travel.name, ''];
+
   const index = travels.indexOf(travel);
   const next = travels[(index + 1) % travels.length];
 
@@ -40,7 +43,9 @@ export function TravelPage() {
           ← All trips
         </Link>
         <p className={styles.eyebrow}>Travel journal</p>
-        <h1 className={styles.title}>{travel.name}</h1>
+        <h1 className={styles.title}>
+          {place} {date && <span className={styles.date}>{date}</span>}
+        </h1>
         <div className={travel.verse ? `${styles.verse} ${longLines ? styles.flow : ''}` : styles.story}>
           {travel.verse && <PencilLine className={styles.pencil} />}
           {travel.story.map((p) => (
